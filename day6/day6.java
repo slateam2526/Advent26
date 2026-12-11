@@ -1,11 +1,25 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class day6 {
     public static void main(String[] args) {
-        String[] input = readCharsFromFile("day6.txt");
-        
+        String[] inputStr = readCharsFromFile("day6.txt");
+        ArrayList<Line> input = new ArrayList<>();
+        for (String str : inputStr) {
+            String[] tempSplit = str.split("-");
+            ArrayList<Integer> points = new ArrayList<>();
+            String[] pointsStr = tempSplit[1].split(",");
+            for (String x : pointsStr) {
+                points.add(Integer.valueOf(x));
+            }
+            input.add(new Line(Integer.valueOf(tempSplit[0]), points));
+        }
+        int a;
+        for (Line maxer : input) {
+            
+        }
     }
 
     public static String[] readCharsFromFile(String fileName) {
